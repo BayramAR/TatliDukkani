@@ -1,0 +1,48 @@
+﻿@model IEnumerable<TatliDukkaniMvc.ViewModels.KullaniciRolSatirViewModel>
+
+@{
+    ViewData["Title"] = "Kullanıcı ve Rol Yönetimi";
+}
+
+<h2>Kullanıcı ve Rol Yönetimi</h2>
+
+<table class="table table-bordered table-striped align-middle mt-3">
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>E-posta</th>
+            <th>Mevcut Rol</th>
+            <th>Rol Ata / Değiştir</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var k in Model)
+        {
+            <tr>
+                <td>@k.AdSoyad</td>
+                <td>@k.Eposta</td>
+                <td>@k.MevcutRolAdi</td>
+                <td>
+                    <form asp-action="RolGuncelle" method="post" class="d-flex gap-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="KullaniciId" value="@k.KullaniciId" />
+                        <select name="YeniRolId" class="form-select form-select-sm" style="max-width: 180px;">
+                            @foreach (var r in k.Roller)
+                            {
+                                if (r.Value == k.SeciliRolId.ToString())
+                                {
+                                    <option value="@r.Value" selected>@r.Text</option>
+                                }
+                                else
+                                {
+                                    <option value="@r.Value">@r.Text</option>
+                                }
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-success">Kaydet</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

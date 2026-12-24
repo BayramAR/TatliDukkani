@@ -1,0 +1,130 @@
+:root {
+    --tatli-bg: #ebdcc8;
+    --tatli-surface: #fbf6ef;
+    --tatli-surface-alt: #f0e3d1;
+    --tatli-primary: #4e2a14;
+    --tatli-primary-hover: #381d0d;
+    --tatli-accent: #d99b26;
+    --tatli-text: #2b1d14;
+    --tatli-border: #d5bfa3;
+}
+
+html,
+body {
+    min-height: 100vh;
+    background-color: var(--tatli-bg) !important;
+    color: var(--tatli-text);
+}
+
+main,
+.container {
+    background-color: transparent;
+}
+
+/* Navbar */
+.tatli-navbar {
+    background-color: var(--tatli-primary) !important;
+    border-bottom: 3px solid var(--tatli-accent) !important;
+    box-shadow: 0 2px 8px rgba(43, 29, 20, 0.15);
+}
+
+    .tatli-navbar .navbar-brand,
+    .tatli-navbar .nav-link,
+    .tatli-navbar .navbar-text {
+        color: #fff8ee !important;
+    }
+
+        .tatli-navbar .nav-link:hover,
+        .tatli-navbar .navbar-brand:hover {
+            color: var(--tatli-accent) !important;
+        }
+
+    .tatli-navbar .navbar-toggler {
+        border-color: rgba(255, 248, 238, 0.4);
+    }
+
+    .tatli-navbar .navbar-toggler-icon {
+        filter: invert(1);
+    }
+
+/* Kartlar ve paneller */
+.card,
+.card-header,
+.card-footer,
+.list-group-item,
+.modal-content {
+    background-color: var(--tatli-surface) !important;
+    color: var(--tatli-text);
+    border-color: var(--tatli-border) !important;
+}
+
+/* Tablolar */
+.table {
+    --bs-table-bg: var(--tatli-surface);
+    --bs-table-striped-bg: var(--tatli-surface-alt);
+    --bs-table-hover-bg: #e5d2b8;
+    --bs-table-color: var(--tatli-text);
+    --bs-table-border-color: var(--tatli-border);
+    color: var(--tatli-text);
+    vertical-align: middle;
+}
+
+    .table thead th {
+        background-color: var(--tatli-primary) !important;
+        color: #fff8ee !important;
+        border-bottom-color: var(--tatli-accent) !important;
+    }
+
+/* Form alanlarý */
+.form-control,
+.form-select,
+.input-group-text {
+    background-color: #fffaf3;
+    color: var(--tatli-text);
+    border-color: var(--tatli-border);
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        background-color: #ffffff;
+        color: var(--tatli-text);
+        border-color: var(--tatli-accent);
+        box-shadow: 0 0 0 0.2rem rgba(217, 155, 38, 0.25);
+    }
+
+/* Butonlar */
+.btn-primary {
+    background-color: var(--tatli-primary);
+    border-color: var(--tatli-primary);
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: var(--tatli-primary-hover);
+        border-color: var(--tatli-primary-hover);
+    }
+
+.btn-outline-secondary {
+    color: var(--tatli-primary);
+    border-color: var(--tatli-primary);
+    background-color: var(--tatli-surface);
+}
+
+    .btn-outline-secondary:hover {
+        color: #fff8ee;
+        background-color: var(--tatli-primary);
+        border-color: var(--tatli-primary);
+    }
+
+/* Mesaj kutularý */
+.alert-success {
+    background-color: #e9f2e6;
+    color: #234729;
+    border-color: #bfd7b8;
+}
+
+.alert-danger {
+    background-color: #f8e3df;
+    color: #6b1d18;
+    border-color: #e4b5ad;
+}

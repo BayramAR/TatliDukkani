@@ -1,0 +1,51 @@
+﻿@model IEnumerable<TatliDukkaniMvc.Models.TatliKaydi>
+
+@{
+    ViewData["Title"] = "Durum Yönetimi";
+    var durumListesi = ViewBag.DurumListesi as List<SelectListItem> ?? new List<SelectListItem>();
+}
+
+<h2>Durum Yönetimi</h2>
+
+<table class="table table-bordered table-striped align-middle mt-3">
+    <thead>
+        <tr>
+            <th>Tatlı Adı</th>
+            <th>Kategori</th>
+            <th>Porsiyon Boyu</th>
+            <th>Mevcut Durum</th>
+            <th>Yeni Durum Seç ve Kaydet</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TatliAdi</td>
+                <td>@item.TatliKategorisi?.KategoriAdi</td>
+                <td>@item.PorsiyonBoyu?.BoyAdi</td>
+                <td>@item.Durum?.DurumAdi</td>
+                <td>
+                    <form asp-action="DurumGuncelle" method="post" class="d-flex gap-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <select name="yeniDurumId" class="form-select form-select-sm" style="max-width: 200px;">
+                            @foreach (var d in durumListesi)
+                            {
+                                if (d.Value == item.DurumId.ToString())
+                                {
+                                    <option value="@d.Value" selected>@d.Text</option>
+                                }
+                                else
+                                {
+                                    <option value="@d.Value">@d.Text</option>
+                                }
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">Güncelle</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

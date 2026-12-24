@@ -1,0 +1,32 @@
+﻿@model TatliDukkaniMvc.Models.TatliKaydi
+
+@{
+    ViewData["Title"] = "Tatlı Sil";
+}
+
+<h2>Tatlı Sil</h2>
+
+<div class="alert alert-warning mt-3">
+    <strong>@Model.TatliAdi</strong> kaydını silmek istediğinize emin misiniz?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Kategori</dt>
+    <dd class="col-sm-9">@Model.TatliKategorisi?.KategoriAdi</dd>
+
+    <dt class="col-sm-3">Porsiyon Boyu</dt>
+    <dd class="col-sm-9">@Model.PorsiyonBoyu?.BoyAdi</dd>
+
+    <dt class="col-sm-3">Fiyat</dt>
+    <dd class="col-sm-9">@Model.Fiyat.ToString("N2") ₺</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@Model.Durum?.DurumAdi</dd>
+</dl>
+
+<form asp-action="Sil" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a asp-controller="AnaSayfa" asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

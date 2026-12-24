@@ -1,0 +1,134 @@
+﻿@model IEnumerable<TatliDukkaniMvc.Models.Siparis>
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Sipariş Yönetimi";
+    var durumListesi = ViewBag.DurumListesi as List<SelectListItem> ?? new List<SelectListItem>();
+}
+
+@if (TempData["BasariMesaji"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["BasariMesaji"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h2 class="mb-0">Sipariş Yönetimi</h2>
+
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <form method="get" asp-action="SiparisYonetimi" class="d-flex flex-wrap gap-2 mb-0">
+            <input type="text"
+                   name="arama"
+                   value="@ViewBag.Arama"
+                   class="form-control form-control-sm"
+                   style="width:200px;"
+                   placeholder="Müşteri veya tatlı ara..." />
+
+            <select name="durumId" class="form-select form-select-sm" style="width:180px;">
+                <option value="">Tüm Durumlar</option>
+                @foreach (var d in durumListesi)
+                {
+                    var secili = ViewBag.SeciliDurumId != null && ViewBag.SeciliDurumId.ToString() == d.Value;
+                    <option value="@d.Value" selected="@secili">@d.Text</option>
+                }
+            </select>
+
+            <button type="submit" class="btn btn-sm btn-primary">Filtrele</button>
+            <a asp-action="SiparisYonetimi" class="btn btn-sm btn-outline-secondary">Temizle</a>
+        </form>
+
+        <a asp-action="ExcelIndir"
+           asp-route-durumId="@ViewBag.SeciliDurumId"
+           asp-route-arama="@ViewBag.Arama"
+           class="btn btn-sm btn-success">
+            Excel İndir (.xlsx)
+        </a>
+
+        <a asp-action="SilinenSiparisler" class="btn btn-sm btn-outline-danger">
+            Silinen Siparişler
+        </a>
+    </div>
+</div>
+
+<table class="table table-bordered table-striped align-middle mt-3">
+    <thead>
+        <tr>
+            <th>Müşteri</th>
+            <th>Tatlı</th>
+            <th>Porsiyon Boyu</th>
+            <th>Açıklama</th>
+            <th>Mevcut Durum</th>
+            <th>Durum Güncelle</th>
+            <th>Belgeler</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Kullanici?.AdSoyad</td>
+                <td>@s.TatliKaydi?.TatliAdi</td>
+                <td>@s.PorsiyonBoyu?.BoyAdi</td>
+                <td>@s.Aciklama</td>
+                <td>@s.Durum?.DurumAdi</td>
+
+                <td>
+                    <form asp-action="SiparisDurumGuncelle" method="post" class="d-flex gap-2 mb-0">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@s.Id" />
+                        <select name="yeniDurumId" class="form-select form-select-sm" style="min-width: 140px; max-width: 180px;">
+                            @foreach (var d in durumListesi)
+                            {
+                                if (d.Value == s.DurumId.ToString())
+                                {
+                                    <option value="@d.Value" selected>@d.Text</option>
+                                }
+                                else
+                                {
+                                    <option value="@d.Value">@d.Text</option>
+                                }
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">Kaydet</button>
+                    </form>
+                </td>
+
+                <td>
+                    @if (s.Belgeler != null && s.Belgeler.Any())
+                    {
+                        <span class="badge bg-info text-dark mb-1">@s.Belgeler.Count belge</span>
+                        <ul class="list-unstyled mb-0 small">
+                            @foreach (var b in s.Belgeler.OrderByDescending(x => x.YuklenmeTarihi))
+                            {
+                                <li>
+                                    <a href="@b.DosyaYolu" target="_blank" rel="noopener">
+                                        @b.OrijinalDosyaAdi
+                                    </a>
+                                    <span class="text-muted">(@b.YuklenmeTarihi.ToString("dd.MM.yyyy"))</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span class="text-muted small">Belge yok</span>
+                    }
+                </td>
+
+                <td>
+                    <form asp-action="SiparisSil"
+                          method="post"
+                          class="d-inline mb-0"
+                          onsubmit="return confirm('Bu siparişi silmek istiyor musunuz?');">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@s.Id" />
+                        <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

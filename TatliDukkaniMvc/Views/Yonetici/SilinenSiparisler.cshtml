@@ -1,0 +1,63 @@
+﻿@model IEnumerable<TatliDukkaniMvc.Models.Siparis>
+
+@{
+    ViewData["Title"] = "Silinen Siparişler (Çöp Kutusu)";
+}
+
+@if (TempData["BasariMesaji"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["BasariMesaji"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Silinen Siparişler</h2>
+    <a asp-action="SiparisYonetimi" class="btn btn-sm btn-secondary">
+        ← Sipariş Yönetimine Dön
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Çöp kutusunda silinmiş sipariş bulunmuyor.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Müşteri</th>
+                <th>Tatlı</th>
+                <th>Porsiyon Boyu</th>
+                <th>Açıklama</th>
+                <th>Durum</th>
+                <th>Silinme Tarihi</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Kullanici?.AdSoyad</td>
+                    <td>@s.TatliKaydi?.TatliAdi</td>
+                    <td>@s.PorsiyonBoyu?.BoyAdi</td>
+                    <td>@s.Aciklama</td>
+                    <td>@s.Durum?.DurumAdi</td>
+                    <td>@(s.DeletedAt?.ToString("dd.MM.yyyy HH:mm") ?? "-")</td>
+                    <td>
+                        <form asp-action="SiparisGeriYukle" method="post" class="d-inline mb-0">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@s.Id" />
+                            <button type="submit" class="btn btn-sm btn-success">
+                                Geri Yükle
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

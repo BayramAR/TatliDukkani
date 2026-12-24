@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Tatlı Dükkanı</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+       <nav class="navbar navbar-expand-sm tatli-navbar mb-3">
+
+
+            <div class="container">
+                <a class="navbar-brand fw-bold text-nowrap" asp-controller="Home" asp-action="Index">Tatlı Dükkanı</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-label="Menüyü Aç/Kapat">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 flex-nowrap gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark text-nowrap" asp-controller="AnaSayfa" asp-action="Index">Tatlılar</a>
+                        </li>
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            @if (!User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark text-nowrap" asp-controller="Siparis" asp-action="Siparislerim">Siparişlerim</a>
+                                </li>
+                            }
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark text-nowrap" asp-controller="Tatli" asp-action="Ekle">Tatlı Ekle</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark text-nowrap" asp-controller="Yonetici" asp-action="SiparisYonetimi">Sipariş Yönetimi</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark text-nowrap" asp-controller="Yonetici" asp-action="KullaniciRolleri">Kullanıcı ve Rol Yönetimi</a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav ms-auto align-items-center gap-2">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item d-flex align-items-center">
+                                <span class="navbar-text fw-semibold text-nowrap">@User.Identity.Name</span>
+                            </li>
+                            <li class="nav-item">
+                                <form asp-controller="Hesap" asp-action="CikisYap" method="post" class="d-inline mb-0">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm text-nowrap">Çıkış Yap</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-outline-primary btn-sm text-nowrap" asp-controller="Hesap" asp-action="GirisYap">Giriş Yap</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-primary btn-sm text-nowrap" asp-controller="Hesap" asp-action="KayitOl">Kayıt Ol</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        @if (TempData["BasariMesaji"] is not null)
+        {
+            <div class="alert alert-success">@TempData["BasariMesaji"]</div>
+        }
+        @if (TempData["HataMesaji"] is not null)
+        {
+            <div class="alert alert-danger">@TempData["HataMesaji"]</div>
+        }
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

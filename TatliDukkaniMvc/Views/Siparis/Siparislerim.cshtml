@@ -1,0 +1,55 @@
+﻿@model IEnumerable<TatliDukkaniMvc.Models.Siparis>
+
+@{
+    ViewData["Title"] = "Siparişlerim";
+}
+
+<h2>Siparişlerim</h2>
+
+<table class="table table-bordered table-striped align-middle mt-3">
+    <thead>
+        <tr>
+            <th>Tatlı</th>
+            <th>Porsiyon Boyu</th>
+            <th>Açıklama</th>
+            <th>Durum</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.TatliKaydi?.TatliAdi</td>
+                <td>@s.PorsiyonBoyu?.BoyAdi</td>
+                <td>@s.Aciklama</td>
+                <td>@s.Durum?.DurumAdi</td>
+
+                <td>
+    @if (s.Durum?.DurumAdi == "Onaylandı")
+    {
+        <form asp-action="BelgeYukle" method="post" enctype="multipart/form-data" class="d-flex gap-2 align-items-center">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="siparisId" value="@s.Id" />
+            <input type="file" name="dosya" accept=".pdf,.docx,.xlsx,.jpg,.png" class="form-control form-control-sm" required />
+            <button type="submit" class="btn btn-sm btn-success">Yükle</button>
+        </form>
+        @if (s.Belgeler != null && s.Belgeler.Any())
+        {
+            <ul class="list-unstyled mb-0 mt-1 small">
+                @foreach (var b in s.Belgeler)
+                {
+                    <li><a href="@b.DosyaYolu" target="_blank">@b.OrijinalDosyaAdi</a></li>
+                }
+            </ul>
+        }
+    }
+    else
+    {
+        <span class="text-muted small">Admin onayı bekleniyor</span>
+    }
+</td>
+
+            </tr>
+        }
+    </tbody>
+</table>
